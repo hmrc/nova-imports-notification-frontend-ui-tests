@@ -28,7 +28,7 @@ object Dates {
   /* Based on dates selected we can have five different variations of flows, these methods should allow
   an easy way to validate the pages based on the combinations of checkboxes selected from WhichDatesDoYouHaveForTheVehicle
    */
-  val combinations = Map(
+  val combinations: Map[Combinations, Set[SelectedDates]] = Map(
     Combinations.One   -> Set(SelectedDates.MadeAvailable, SelectedDates.PurchaseInvoice),
     Combinations.Two   -> Set(SelectedDates.PurchaseInvoice),
     Combinations.Three -> Set(SelectedDates.FirstRegistration, SelectedDates.MadeAvailable),

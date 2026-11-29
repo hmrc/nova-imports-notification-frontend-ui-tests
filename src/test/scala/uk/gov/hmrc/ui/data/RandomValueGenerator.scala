@@ -49,13 +49,16 @@ object RandomValueGenerator {
     RandomData.getEuMemberStateVatRegNum(euState)
 
   // Used for vehicle details
-  def generateDateOfFirstRegistration: LocalDate = RandomData.historicDate()
-  def generateDateOfArrival: LocalDate           = RandomData.last14Days()
-  def generatePurchaseInvoiceDate: LocalDate     = RandomData.purchaseDate()
-  def generateCountryOfFirstRegistration: String = CountryList.randomCountry().toString
-  def generateTotalAmountPaid: String            = Random.between(1, 999999999999L).toString
-  def generatePurchaseInvoiceNumber: String      = RandomData.alphaNumeric(Random.between(1, 20))
-  def generateReasonForNoPurchaseInvoice: String = RandomData.characters(Random.between(1, 160))
+  def generateVehicleDetailInfoString(maxLength: Int): String     =
+    RandomData.characters(Random.between(maxLength, maxLength + 2))
+  def generateVehicleDetailsInfoNumerical(maxLength: Int): String = RandomData.numbers(Random.between(1, maxLength))
+  def generateDateOfFirstRegistration: LocalDate                  = RandomData.historicDate()
+  def generateDateOfArrival: LocalDate                            = RandomData.last14Days()
+  def generatePurchaseInvoiceDate: LocalDate                      = RandomData.purchaseDate()
+  def generateCountryOfFirstRegistration: String                  = CountryList.randomCountry().toString
+  def generateTotalAmountPaid: String                             = Random.between(1, 999999999999L).toString
+  def generatePurchaseInvoiceNumber: String                       = RandomData.alphaNumeric(Random.between(1, 20))
+  def generateReasonForNoPurchaseInvoice: String                  = RandomData.characters(Random.between(1, 160))
 }
 
 // Generate unique data for us whereas the RandomValueGenerator is used to call the specific data / format we want

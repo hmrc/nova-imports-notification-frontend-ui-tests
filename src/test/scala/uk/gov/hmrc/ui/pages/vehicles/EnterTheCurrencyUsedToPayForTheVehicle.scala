@@ -35,8 +35,17 @@ class EnterTheCurrencyUsedToPayForTheVehicle(
     )
   }
 
-  def inputCurrencyUsed(): String =
+  def inputCurrencyUsed(): Unit = {
     if (notificationType == NotificationType.Acquisition) {
-      CountryList.getEuCurrency(CountryList.EuCountries.valueOf(RandomValueGenerator.getRandomEuCountry))
-    } else CountryList.getNonEuCurrency(CountryList.NonEuCountries.valueOf(RandomValueGenerator.getRandomNonEuCountry))
+      typeInsideElement(
+        Locators.autocompleteInputField,
+        CountryList.getEuCurrency(CountryList.EuCountries.valueOf(RandomValueGenerator.getRandomEuCountry))
+      )
+    } else
+      typeInsideElement(
+        Locators.autocompleteInputField,
+        CountryList.getNonEuCurrency(CountryList.NonEuCountries.valueOf(RandomValueGenerator.getRandomNonEuCountry))
+      )
+    clickContinue()
+  }
 }

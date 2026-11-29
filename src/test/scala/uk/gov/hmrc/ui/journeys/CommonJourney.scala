@@ -17,15 +17,15 @@
 package uk.gov.hmrc.ui.journeys
 
 import uk.gov.hmrc.ui.helpers.Dates.SelectedDates
-import uk.gov.hmrc.ui.helpers.{AddressPages, AffinityGroup, CYAPage, Dates, NotificationType}
+import uk.gov.hmrc.ui.helpers.{AddressPages, AffinityGroup, CYAPage, Dates, NotificationType, VehicleInfo}
 import uk.gov.hmrc.ui.pages.addresses.{ChooseYourAddress, FindYourAddress, ReviewAndConfirmAddress}
 import uk.gov.hmrc.ui.pages.common.{AreYouABusinessOrPrivateIndividual, AreYouNotifyingAsPurchaserOrOnBehalf, BeforeYouContinue, CheckYourAnswers, HasYourClientBroughtAVehicleIntoTheUkForBusinessUse, HaveYouBroughtAVehicleIntoTheUKForBusinessUse, LandingPage, NotificationTaskList, PurchaserOnBehalfOfABusinessOrIndividual, VehicleBroughtIntoNIFromEUPage}
 import uk.gov.hmrc.ui.pages.notifier.{AddYourDetailsBusinessName, AddYourDetailsEmail, AddYourDetailsGuidancePage, AddYourDetailsName, AddYourDetailsPhoneNumber, IsYourAddressInTheUK}
 import uk.gov.hmrc.ui.pages.purchaser.{AddPurchaserDetailsBusinessName, AddPurchaserDetailsName, IsPurchaserAddressInTheUK}
-import uk.gov.hmrc.ui.pages.supplier.{AddVehicleDetails, CheckTheSupplierDetailsBeforeAddingVehicles, UseYourPersonalDetailsAsTheSupplierDetails, VehicleBoughtFromSupplier}
+import uk.gov.hmrc.ui.pages.supplier.{CheckTheSupplierDetailsBeforeAddingVehicles, HowDoYouWantToAddVehicleDetails, UseYourPersonalDetailsAsTheSupplierDetails, VehicleBoughtFromSupplier}
 import uk.gov.hmrc.ui.pages.AuthLoginPage
 import uk.gov.hmrc.ui.pages.aquisition.WhichDatesDoYouHaveForTheVehicle
-import uk.gov.hmrc.ui.pages.vehicles.{EnterTheCurrencyUsedToPayForTheVehicle, TotalAmountPaid}
+import uk.gov.hmrc.ui.pages.vehicles.{AddVehicleDetails, EnterTheCurrencyUsedToPayForTheVehicle, SelectVehicleType, TotalAmountPaid}
 
 /** Base methods that are used to answer repetitive scenarios within journeys to make code more readable */
 object CommonJourney {
@@ -215,8 +215,8 @@ object CommonJourney {
 
   /** Helper methods for adding vehicles */
   def addingVehicleBySupplier(affinityGroup: AffinityGroup): Unit =
-    if (affinityGroup.userIsVATUser) AddVehicleDetails.addBySupplierAsAVatUser()
-    else AddVehicleDetails.addBySupplierNonVatUser()
+    if (affinityGroup.userIsVATUser) HowDoYouWantToAddVehicleDetails.addBySupplierAsAVatUser()
+    else HowDoYouWantToAddVehicleDetails.addBySupplierNonVatUser()
 
   def addVehicleBySupplierSelfSupply(datesToAdd: Seq[SelectedDates], notificationType: NotificationType): Unit = {
     UseYourPersonalDetailsAsTheSupplierDetails().verifyPageDisplayed()
@@ -246,8 +246,8 @@ object CommonJourney {
   }
 
   def addVehicleDetailsUploadAVehicleSpreadsheet(): Unit = {
-    AddVehicleDetails.verifyPageDisplayed()
-    AddVehicleDetails.addBySpreadsheet()
+    HowDoYouWantToAddVehicleDetails.verifyPageDisplayed()
+    HowDoYouWantToAddVehicleDetails.addBySpreadsheet()
   }
 
   def validateCheckYourAnswersForAddress(page: CYAPage): Unit = {
