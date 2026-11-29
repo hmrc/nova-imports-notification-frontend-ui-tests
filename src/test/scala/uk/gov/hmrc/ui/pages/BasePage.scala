@@ -46,7 +46,7 @@ trait BasePage extends PageObject with Matchers with BrowserDriver {
     val option1: By             = By.cssSelector("label[for='value']")
     val option2: By             = By.cssSelector("label[for='value-2']")
     val inputField: By          = By.className("govuk-input")
-    val autocompleteInputField  = By.id("value")
+    val autocompleteInputField: By  = By.id("value")
     val title: By               = By.id("title")
     val firstName: By           = By.id("firstName")
     val lastName: By            = By.id("lastName")
@@ -193,6 +193,7 @@ trait BasePage extends PageObject with Matchers with BrowserDriver {
     clickContinue()
   }
 
+  // TODO: Should separate date of arrival as date of availability and add Date Arrived in UK
   def inputDateOfRegistration(): Unit = inputDateInformation("registration")
   def inputDateOfArrival(): Unit      = inputDateInformation("arrival")
   def inputDateOfPurchase(): Unit     = inputDateInformation("purchase")
