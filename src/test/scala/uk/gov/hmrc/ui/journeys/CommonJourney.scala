@@ -238,7 +238,15 @@ object CommonJourney {
     TotalAmountPaid(notificationType).enterAmountPaidForVehicle()
     EnterTheCurrencyUsedToPayForTheVehicle(notificationType).verifyPageDisplayed()
     EnterTheCurrencyUsedToPayForTheVehicle(notificationType).inputCurrencyUsed()
-    // TODO: TYPE OF VEHICLE & CYA
+    // TODO: TYPE OF VEHICLE & CYA (break into own section)
+    // TODO: CHOOSE A RANDOM VEHICLE
+    SelectVehicleType(notificationType).verifyPageDisplayed()
+    SelectVehicleType(notificationType).chooseVehicleToNotifyAbout(VehicleInfo.VehicleType.Car)
+    validateCheckYourAnswersForVehicleDetails(CYAPage.DetailsOfNotification, notificationType)
+    AddVehicleDetails(notificationType, vehicleType = VehicleInfo.VehicleType.Car).verifyPageDisplayed()
+    AddVehicleDetails(notificationType, vehicleType = VehicleInfo.VehicleType.Car).enterVehicleDetails()
+    validateCheckYourAnswersForVehicleDetails(CYAPage.VehicleDetails, notificationType)
+    // TODO: REST OF VEHICLE INFO
   }
 
   def addVehicleBySupplierAndProvideSupplyInformation(): Unit = {
@@ -252,6 +260,16 @@ object CommonJourney {
 
   def validateCheckYourAnswersForAddress(page: CYAPage): Unit = {
     CheckYourAnswers(page).verifyPageDisplayed()
+    CheckYourAnswers(page).clickContinue()
+  }
+
+  def validateCheckYourAnswersForVehicleDetails(
+    page: CYAPage,
+    notificationType: NotificationType,
+    supplierNumber: Int = 1,
+    vehicleNumber: Int = 1
+  ): Unit = {
+    CheckYourAnswers(page, Some((notificationType, supplierNumber, vehicleNumber))).verifyPageDisplayed()
     CheckYourAnswers(page).clickContinue()
   }
 }

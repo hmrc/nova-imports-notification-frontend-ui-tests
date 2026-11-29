@@ -18,6 +18,7 @@ package uk.gov.hmrc.ui.data
 
 import uk.gov.hmrc.ui.helpers.CountryList.EuCountries
 import uk.gov.hmrc.ui.helpers.CountryList
+import uk.gov.hmrc.ui.helpers.VehicleInfo.VehicleType
 
 import java.time.LocalDate
 import scala.util.Random
@@ -49,8 +50,9 @@ object RandomValueGenerator {
     RandomData.getEuMemberStateVatRegNum(euState)
 
   // Used for vehicle details
+  // TODO GENERATE RANDOM VEHICLE
   def generateVehicleDetailInfoString(maxLength: Int): String     =
-    RandomData.characters(Random.between(maxLength, maxLength + 2))
+    RandomData.characters(Random.between(1, maxLength))
   def generateVehicleDetailsInfoNumerical(maxLength: Int): String = RandomData.numbers(Random.between(1, maxLength))
   def generateDateOfFirstRegistration: LocalDate                  = RandomData.historicDate()
   def generateDateOfArrival: LocalDate                            = RandomData.last14Days()
