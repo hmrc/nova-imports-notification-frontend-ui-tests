@@ -25,7 +25,9 @@ import uk.gov.hmrc.ui.pages.purchaser.{AddPurchaserDetailsBusinessName, AddPurch
 import uk.gov.hmrc.ui.pages.supplier.{CheckTheSupplierDetailsBeforeAddingVehicles, HowDoYouWantToAddVehicleDetails, UseYourPersonalDetailsAsTheSupplierDetails, VehicleBoughtFromSupplier}
 import uk.gov.hmrc.ui.pages.AuthLoginPage
 import uk.gov.hmrc.ui.pages.aquisition.WhichDatesDoYouHaveForTheVehicle
-import uk.gov.hmrc.ui.pages.vehicles.{AddVehicleDetails, EnterTheCurrencyUsedToPayForTheVehicle, SelectVehicleType, TotalAmountPaid}
+import uk.gov.hmrc.ui.pages.multipleVehicles.NumberOfVehicles
+import uk.gov.hmrc.ui.pages.relief.{AreYouClaimingVATRelief, WhyAreYouClaimingRelief}
+import uk.gov.hmrc.ui.pages.vehicles.{AddVehicleDetails, DateTheVehicleArrivedInTheUK, DoYouKnowTheCurrentVehicleRegistrationNumber, EnterTheCurrencyUsedToPayForTheVehicle, IsTheVehicleLeftOrRightHandDrive, SelectVehicleType, TotalAmountPaid, TotalValueOfOptions, VehicleIdentificationNumber, WhatIsTheCurrentVehicleRegistrationNumber, WhatIsTheMileageOfTheVehicle}
 
 /** Base methods that are used to answer repetitive scenarios within journeys to make code more readable */
 object CommonJourney {
@@ -247,6 +249,30 @@ object CommonJourney {
     AddVehicleDetails(notificationType, vehicleType = VehicleInfo.VehicleType.Car).enterVehicleDetails()
     validateCheckYourAnswersForVehicleDetails(CYAPage.VehicleDetails, notificationType)
     // TODO: REST OF VEHICLE INFO
+    // TODO: Add AMV flow / variations
+    NumberOfVehicles(notificationType).verifyPageDisplayed()
+    NumberOfVehicles(notificationType).notifyForOneVehicle()
+    VehicleIdentificationNumber(notificationType).verifyPageDisplayed()
+    VehicleIdentificationNumber(notificationType).inputVehicleIdentificationNumber()
+    DoYouKnowTheCurrentVehicleRegistrationNumber().verifyPageDisplayed()
+    DoYouKnowTheCurrentVehicleRegistrationNumber().selectOptionOneAndContinue()
+    WhatIsTheCurrentVehicleRegistrationNumber().verifyPageDisplayed()
+    WhatIsTheCurrentVehicleRegistrationNumber().inputRegistrationNumber()
+    DateTheVehicleArrivedInTheUK(notificationType).verifyPageDisplayed()
+    DateTheVehicleArrivedInTheUK(notificationType).inputDateVehicleArrivedInUK()
+    WhatIsTheMileageOfTheVehicle(notificationType).verifyPageDisplayed()
+    WhatIsTheMileageOfTheVehicle(notificationType).selectMeasurementKilometres()
+    WhatIsTheMileageOfTheVehicle(notificationType).inputMileageAmount()
+    IsTheVehicleLeftOrRightHandDrive(notificationType).verifyPageDisplayed()
+    // TODO: Should randomize this value
+    IsTheVehicleLeftOrRightHandDrive(notificationType).selectOptionOneAndContinue()
+    TotalValueOfOptions().verifyPageDisplayed()
+    TotalValueOfOptions().inputTotalValueOfOptions()
+    AreYouClaimingVATRelief(notificationType).verifyPageDisplayed()
+    // TODO: Make this a new flow / split
+    AreYouClaimingVATRelief(notificationType).selectOptionOneAndContinue()
+    WhyAreYouClaimingRelief(notificationType).verifyPageDisplayed()
+    WhyAreYouClaimingRelief(notificationType).selectOptionOneAndContinue()
   }
 
   def addVehicleBySupplierAndProvideSupplyInformation(): Unit = {

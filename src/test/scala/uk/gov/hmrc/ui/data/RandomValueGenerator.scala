@@ -60,12 +60,13 @@ object RandomValueGenerator {
   def generateTotalAmountPaid: String                             = Random.between(1, 999999999999L).toString
   def generatePurchaseInvoiceNumber: String                       = RandomData.alphaNumeric(Random.between(1, 20))
   def generateReasonForNoPurchaseInvoice: String                  = RandomData.characters(Random.between(1, 160))
-  def generateNovaReference: String = "NOVA" + RandomData.numbers(2) + "E" + RandomData.numbers(6)
-  def generateRandomVIN: String             = Random.alphanumeric.take(17).mkString
+  def generateNovaReference: String                               = "NOVA" + RandomData.numbers(2) + "E" + RandomData.numbers(6)
+  def generateRandomVIN: String                                   = Random.alphanumeric.take(17).mkString
   // TODO: Want to generate this differently
-  def generateRegistrationNumber: String = RandomData.alphaNumeric(Random.between(1, 5)) + " " + RandomData.alphaNumeric(Random.between(1, 6))
-  def generateNumberOfVehiclesToMultiply: String = Random.between(2, 99).toString
-  def generateMileageAmount: String = RandomData.numbers(Random.between(1, 6))
+  def generateRegistrationNumber: String                          =
+    RandomData.alphaNumeric(Random.between(1, 5)) + " " + RandomData.alphaNumeric(Random.between(1, 6))
+  def generateNumberOfVehiclesToMultiply: String                  = Random.between(2, 99).toString
+  def generateMileageAmount: String                               = RandomData.numbers(Random.between(1, 6))
 }
 
 // Generate unique data for us whereas the RandomValueGenerator is used to call the specific data / format we want
