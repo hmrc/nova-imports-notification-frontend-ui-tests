@@ -16,16 +16,21 @@
 
 package uk.gov.hmrc.ui.pages.common
 
-import uk.gov.hmrc.ui.helpers.{AffinityGroup, CYAPage}
+import uk.gov.hmrc.ui.helpers.{AffinityGroup, CYAPage, NotificationType}
 import uk.gov.hmrc.ui.pages.BasePage
 
-class CheckYourAnswers(whichCYAPage: CYAPage) extends BasePage {
-  override val pageUrl: String = s"$baseUrl/check-answers/${whichCYAPage.getCYAPageUrl}"
+class CheckYourAnswers(whichCYAPage: CYAPage, additionalUrlInfo: Option[(NotificationType, Int, Int)] = None)
+    extends BasePage {
+  override val pageUrl: String = additionalUrlInfo match {
+    case Some((notificationType, supplierNumber, vehicleNumber)) =>
+      s"$baseUrl/$notificationType/$supplierNumber/vehicle/$vehicleNumber/${whichCYAPage.getCYAPageUrl}"
+    case None                                                    => s"$baseUrl/check-answers/${whichCYAPage.getCYAPageUrl}"
+  }
 
   def verifyPageDisplayed(): Unit = {
-    logger.info(s"Verifying CYA page: ${whichCYAPage.getCYAPageUrl}")
+    logger.info(s"Verifying CYA page: ${whichCYAPage.getCYAPageUrl} with title ${whichCYAPage.getCYAPageTitle}")
     verifyStandardPageHeading(
-      expectedHeading = "Check your answers"
+      expectedHeading = whichCYAPage.getCYAPageTitle
     )
   }
 

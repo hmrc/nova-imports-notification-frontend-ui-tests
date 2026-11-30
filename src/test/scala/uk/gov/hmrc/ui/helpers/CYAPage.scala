@@ -22,15 +22,27 @@ package uk.gov.hmrc.ui.helpers
   *     this given journey
   */
 enum CYAPage:
-  case InitialQuestions, YourDetails, YourAddress, PurchaserDetails
+  case InitialQuestions, YourDetails, YourAddress, PurchaserDetails, PurchaserAddress, DetailsOfNotification,
+    VehicleDetails
 
+  // TODO: address isn't used
   def getCYAPageUrl: String = this match {
-    case InitialQuestions => "initial-questions"
-    case YourDetails      => "your-details"
-    case YourAddress      => "your-address"
-    case PurchaserDetails => "purchaser-details"
+    case InitialQuestions      => "initial-questions"
+    case YourDetails           => "your-details"
+    case YourAddress           => "your-address"
+    case PurchaserDetails      => "purchaser-details"
+    case PurchaserAddress      => "purchaser-address"
+    case DetailsOfNotification => "confirm-vehicle-details"
+    case VehicleDetails        => "confirm-vehicle-type-details"
   }
 
+  def getCYAPageTitle: String = this match {
+    case DetailsOfNotification => "Check the vehicle details before you continue"
+    case VehicleDetails        => "Check the vehicle type details before you continue"
+    case _                     => "Check your answers"
+  }
+
+//TODO: Do we want to keep this / start checking all tables?
 // Used to check CYA's that vary based on User Types
 object CYAPage {
   def getInitialQuestionsContent(group: AffinityGroup, clientSelected: Boolean): String =

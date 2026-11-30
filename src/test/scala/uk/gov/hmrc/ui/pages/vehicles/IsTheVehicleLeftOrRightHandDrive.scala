@@ -14,25 +14,25 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages.supplier
+package uk.gov.hmrc.ui.pages.vehicles
 
+import uk.gov.hmrc.ui.helpers.NotificationType
 import uk.gov.hmrc.ui.pages.BasePage
 
-object AddVehicleDetails extends BasePage {
-  override val pageUrl: String = s"$baseUrl/vehicles-brought-from-eu"
+class IsTheVehicleLeftOrRightHandDrive(
+  notificationType: NotificationType,
+  notificationNumber: Int = 1,
+  vehicleNumber: Int = 1
+) extends BasePage {
+  override val pageUrl: String =
+    s"$baseUrl/${notificationType.url}/$notificationNumber/vehicle/$vehicleNumber/left-or-right-hand-drive"
 
-  def verifyPageDisplayed(): Unit =
+  def verifyPageDisplayed(): Unit = {
     logger.info(s"Verifying page: ${this.getClass.getSimpleName}")
-    verifyStandardPageHeading(
-      expectedHeading = "Vehicles brought from the EU"
+    verifyQuestionPageHeading(
+      expectedHeading = "Is the vehicle left-hand drive or right-hand drive?"
     )
+  }
 
-  def addBySupplierNonVatUser(): Unit =
-    clickContinue()
-
-  def addBySupplierAsAVatUser(): Unit =
-    selectOptionOneAndContinue()
-
-  def addBySpreadsheet(): Unit =
-    selectOptionTwoAndContinue()
+  // TODO: Should we add RHD TO THE VEHICLES THAT SHOULD BE IT BY DEFAULT?
 }

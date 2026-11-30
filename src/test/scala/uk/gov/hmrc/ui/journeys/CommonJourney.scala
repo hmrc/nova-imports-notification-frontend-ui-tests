@@ -17,15 +17,17 @@
 package uk.gov.hmrc.ui.journeys
 
 import uk.gov.hmrc.ui.helpers.Dates.SelectedDates
-import uk.gov.hmrc.ui.helpers.{AddressPages, AffinityGroup, CYAPage, Dates, NotificationType}
+import uk.gov.hmrc.ui.helpers.{AddressPages, AffinityGroup, CYAPage, Dates, NotificationType, VehicleInfo}
 import uk.gov.hmrc.ui.pages.addresses.{ChooseYourAddress, FindYourAddress, ReviewAndConfirmAddress}
 import uk.gov.hmrc.ui.pages.common.{AreYouABusinessOrPrivateIndividual, AreYouNotifyingAsPurchaserOrOnBehalf, BeforeYouContinue, CheckYourAnswers, HasYourClientBroughtAVehicleIntoTheUkForBusinessUse, HaveYouBroughtAVehicleIntoTheUKForBusinessUse, LandingPage, NotificationTaskList, PurchaserOnBehalfOfABusinessOrIndividual, VehicleBroughtIntoNIFromEUPage}
 import uk.gov.hmrc.ui.pages.notifier.{AddYourDetailsBusinessName, AddYourDetailsEmail, AddYourDetailsGuidancePage, AddYourDetailsName, AddYourDetailsPhoneNumber, IsYourAddressInTheUK}
 import uk.gov.hmrc.ui.pages.purchaser.{AddPurchaserDetailsBusinessName, AddPurchaserDetailsName, IsPurchaserAddressInTheUK}
-import uk.gov.hmrc.ui.pages.supplier.{AddVehicleDetails, CheckTheSupplierDetailsBeforeAddingVehicles, UseYourPersonalDetailsAsTheSupplierDetails, VehicleBoughtFromSupplier}
+import uk.gov.hmrc.ui.pages.supplier.{CheckTheSupplierDetailsBeforeAddingVehicles, HowDoYouWantToAddVehicleDetails, UseYourPersonalDetailsAsTheSupplierDetails, VehicleBoughtFromSupplier}
 import uk.gov.hmrc.ui.pages.AuthLoginPage
 import uk.gov.hmrc.ui.pages.aquisition.WhichDatesDoYouHaveForTheVehicle
-import uk.gov.hmrc.ui.pages.vehicles.{EnterTheCurrencyUsedToPayForTheVehicle, TotalAmountPaid}
+import uk.gov.hmrc.ui.pages.multipleVehicles.NumberOfVehicles
+import uk.gov.hmrc.ui.pages.relief.{AreYouClaimingVATRelief, WhyAreYouClaimingRelief}
+import uk.gov.hmrc.ui.pages.vehicles.{AddVehicleDetails, DateTheVehicleArrivedInTheUK, DoYouKnowTheCurrentVehicleRegistrationNumber, EnterTheCurrencyUsedToPayForTheVehicle, IsTheVehicleLeftOrRightHandDrive, SelectVehicleType, TotalAmountPaid, TotalValueOfOptions, VehicleIdentificationNumber, WhatIsTheCurrentVehicleRegistrationNumber, WhatIsTheMileageOfTheVehicle}
 
 /** Base methods that are used to answer repetitive scenarios within journeys to make code more readable */
 object CommonJourney {
@@ -215,8 +217,8 @@ object CommonJourney {
 
   /** Helper methods for adding vehicles */
   def addingVehicleBySupplier(affinityGroup: AffinityGroup): Unit =
-    if (affinityGroup.userIsVATUser) AddVehicleDetails.addBySupplierAsAVatUser()
-    else AddVehicleDetails.addBySupplierNonVatUser()
+    if (affinityGroup.userIsVATUser) HowDoYouWantToAddVehicleDetails.addBySupplierAsAVatUser()
+    else HowDoYouWantToAddVehicleDetails.addBySupplierNonVatUser()
 
   def addVehicleBySupplierSelfSupply(datesToAdd: Seq[SelectedDates], notificationType: NotificationType): Unit = {
     UseYourPersonalDetailsAsTheSupplierDetails().verifyPageDisplayed()
@@ -238,7 +240,39 @@ object CommonJourney {
     TotalAmountPaid(notificationType).enterAmountPaidForVehicle()
     EnterTheCurrencyUsedToPayForTheVehicle(notificationType).verifyPageDisplayed()
     EnterTheCurrencyUsedToPayForTheVehicle(notificationType).inputCurrencyUsed()
-    // TODO: TYPE OF VEHICLE & CYA
+    // TODO: TYPE OF VEHICLE & CYA (break into own section)
+    // TODO: CHOOSE A RANDOM VEHICLE
+    SelectVehicleType(notificationType).verifyPageDisplayed()
+    SelectVehicleType(notificationType).chooseVehicleToNotifyAbout(VehicleInfo.VehicleType.Car)
+    validateCheckYourAnswersForVehicleDetails(CYAPage.DetailsOfNotification, notificationType)
+    AddVehicleDetails(notificationType, vehicleType = VehicleInfo.VehicleType.Car).verifyPageDisplayed()
+    AddVehicleDetails(notificationType, vehicleType = VehicleInfo.VehicleType.Car).enterVehicleDetails()
+    validateCheckYourAnswersForVehicleDetails(CYAPage.VehicleDetails, notificationType)
+    // TODO: REST OF VEHICLE INFO
+    // TODO: Add AMV flow / variations
+    NumberOfVehicles(notificationType).verifyPageDisplayed()
+    NumberOfVehicles(notificationType).notifyForOneVehicle()
+    VehicleIdentificationNumber(notificationType).verifyPageDisplayed()
+    VehicleIdentificationNumber(notificationType).inputVehicleIdentificationNumber()
+    DoYouKnowTheCurrentVehicleRegistrationNumber().verifyPageDisplayed()
+    DoYouKnowTheCurrentVehicleRegistrationNumber().selectOptionOneAndContinue()
+    WhatIsTheCurrentVehicleRegistrationNumber().verifyPageDisplayed()
+    WhatIsTheCurrentVehicleRegistrationNumber().inputRegistrationNumber()
+    DateTheVehicleArrivedInTheUK(notificationType).verifyPageDisplayed()
+    DateTheVehicleArrivedInTheUK(notificationType).inputDateVehicleArrivedInUK()
+    WhatIsTheMileageOfTheVehicle(notificationType).verifyPageDisplayed()
+    WhatIsTheMileageOfTheVehicle(notificationType).selectMeasurementKilometres()
+    WhatIsTheMileageOfTheVehicle(notificationType).inputMileageAmount()
+    IsTheVehicleLeftOrRightHandDrive(notificationType).verifyPageDisplayed()
+    // TODO: Should randomize this value
+    IsTheVehicleLeftOrRightHandDrive(notificationType).selectOptionOneAndContinue()
+    TotalValueOfOptions().verifyPageDisplayed()
+    TotalValueOfOptions().inputTotalValueOfOptions()
+    AreYouClaimingVATRelief(notificationType).verifyPageDisplayed()
+    // TODO: Make this a new flow / split
+    AreYouClaimingVATRelief(notificationType).selectOptionOneAndContinue()
+    WhyAreYouClaimingRelief(notificationType).verifyPageDisplayed()
+    WhyAreYouClaimingRelief(notificationType).selectOptionOneAndContinue()
   }
 
   def addVehicleBySupplierAndProvideSupplyInformation(): Unit = {
@@ -246,12 +280,22 @@ object CommonJourney {
   }
 
   def addVehicleDetailsUploadAVehicleSpreadsheet(): Unit = {
-    AddVehicleDetails.verifyPageDisplayed()
-    AddVehicleDetails.addBySpreadsheet()
+    HowDoYouWantToAddVehicleDetails.verifyPageDisplayed()
+    HowDoYouWantToAddVehicleDetails.addBySpreadsheet()
   }
 
   def validateCheckYourAnswersForAddress(page: CYAPage): Unit = {
     CheckYourAnswers(page).verifyPageDisplayed()
+    CheckYourAnswers(page).clickContinue()
+  }
+
+  def validateCheckYourAnswersForVehicleDetails(
+    page: CYAPage,
+    notificationType: NotificationType,
+    supplierNumber: Int = 1,
+    vehicleNumber: Int = 1
+  ): Unit = {
+    CheckYourAnswers(page, Some((notificationType, supplierNumber, vehicleNumber))).verifyPageDisplayed()
     CheckYourAnswers(page).clickContinue()
   }
 }

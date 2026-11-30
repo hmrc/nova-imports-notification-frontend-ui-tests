@@ -18,6 +18,7 @@ package uk.gov.hmrc.ui.data
 
 import uk.gov.hmrc.ui.helpers.CountryList.EuCountries
 import uk.gov.hmrc.ui.helpers.CountryList
+import uk.gov.hmrc.ui.helpers.VehicleInfo.VehicleType
 
 import java.time.LocalDate
 import scala.util.Random
@@ -25,7 +26,6 @@ import scala.util.Random
 object RandomValueGenerator {
   // Used for Authentication
   def generateRandomIdentifierValue: String = Random.alphanumeric.take(6).mkString
-  def generateRandomVIN: String             = Random.alphanumeric.take(17).mkString
 
   // Used for personal details
   def getRandomTitle: String          = RandomData.title
@@ -49,13 +49,24 @@ object RandomValueGenerator {
     RandomData.getEuMemberStateVatRegNum(euState)
 
   // Used for vehicle details
-  def generateDateOfFirstRegistration: LocalDate = RandomData.historicDate()
-  def generateDateOfArrival: LocalDate           = RandomData.last14Days()
-  def generatePurchaseInvoiceDate: LocalDate     = RandomData.purchaseDate()
-  def generateCountryOfFirstRegistration: String = CountryList.randomCountry().toString
-  def generateTotalAmountPaid: String            = Random.between(1, 999999999999L).toString
-  def generatePurchaseInvoiceNumber: String      = RandomData.alphaNumeric(Random.between(1, 20))
-  def generateReasonForNoPurchaseInvoice: String = RandomData.characters(Random.between(1, 160))
+  // TODO GENERATE RANDOM VEHICLE
+  def generateVehicleDetailInfoString(maxLength: Int): String     =
+    RandomData.characters(Random.between(1, maxLength))
+  def generateVehicleDetailsInfoNumerical(maxLength: Int): String = RandomData.numbers(Random.between(1, maxLength))
+  def generateDateOfFirstRegistration: LocalDate                  = RandomData.historicDate()
+  def generateDateOfArrival: LocalDate                            = RandomData.last14Days()
+  def generatePurchaseInvoiceDate: LocalDate                      = RandomData.purchaseDate()
+  def generateCountryOfFirstRegistration: String                  = CountryList.randomCountry().toString
+  def generateTotalAmountPaid: String                             = Random.between(1, 999999999999L).toString
+  def generatePurchaseInvoiceNumber: String                       = RandomData.alphaNumeric(Random.between(1, 20))
+  def generateReasonForNoPurchaseInvoice: String                  = RandomData.characters(Random.between(1, 160))
+  def generateNovaReference: String                               = "NOVA" + RandomData.numbers(2) + "E" + RandomData.numbers(6)
+  def generateRandomVIN: String                                   = Random.alphanumeric.take(17).mkString
+  // TODO: Want to generate this differently
+  def generateRegistrationNumber: String                          =
+    RandomData.alphaNumeric(Random.between(1, 5)) + " " + RandomData.alphaNumeric(Random.between(1, 6))
+  def generateNumberOfVehiclesToMultiply: String                  = Random.between(2, 99).toString
+  def generateMileageAmount: String                               = RandomData.numbers(Random.between(1, 6))
 }
 
 // Generate unique data for us whereas the RandomValueGenerator is used to call the specific data / format we want
