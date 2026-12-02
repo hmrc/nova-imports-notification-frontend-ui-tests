@@ -59,7 +59,7 @@ trait BasePage extends PageObject with Matchers with BrowserDriver {
     val characterCountInput: By    = By.xpath("/html/body/div/main/div/div/form/div/textarea")
   }
 
-  private def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
+  protected def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
     .withTimeout(Duration.ofSeconds(30))
     .pollingEvery(Duration.ofMillis(250))
     .ignoring(classOf[NoSuchElementException])
@@ -229,6 +229,22 @@ trait BasePage extends PageObject with Matchers with BrowserDriver {
     assert(
       elements.isEmpty,
       s"Expected element not to be present, but it was found: $locator"
+    )
+  }
+}
+
+abstract class DraftPage(draftPagePath: String) extends BasePage {
+
+  override val pageUrl: String = s"$baseUrl/notification/{draftId}$draftPagePath"
+
+  private def pageUrlPattern: String =
+    s"^${java.util.regex.Pattern.quote(baseUrl)}/notification/[0-9]+${java.util.regex.Pattern.quote(draftPagePath)}(\\?.*)?$$"
+
+  override def verifyPageUrl(): Unit = {
+    fluentWait.until(ExpectedConditions.urlMatches(pageUrlPattern))
+    assert(
+      driver.getCurrentUrl.matches(pageUrlPattern),
+      s"Page URL mismatch! Expected Url: $pageUrl, Actual Url: ${driver.getCurrentUrl}"
     )
   }
 }
