@@ -17,10 +17,9 @@
 package uk.gov.hmrc.ui.pages.common
 
 import org.openqa.selenium.By
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object NotificationTaskList extends BasePage {
-  override val pageUrl: String = s"$baseUrl/create-vehicle-notification"
+object NotificationTaskList extends DraftPage("/create-vehicle-notification") {
 
   object PageLocators {
     val addYourDetails: By       = By.cssSelector("a[aria-describedby='about-you-1-status']")
