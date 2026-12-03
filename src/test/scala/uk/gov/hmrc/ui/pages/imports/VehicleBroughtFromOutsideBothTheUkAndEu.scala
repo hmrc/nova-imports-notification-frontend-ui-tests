@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.imports
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object VehicleBroughtFromOutsideBothTheUkAndEu extends BasePage {
+object VehicleBroughtFromOutsideBothTheUkAndEu extends DraftPage {
   override val pageUrl: String = s"$baseUrl/vehicles-brought-from-outside-uk-or-eu"
 
   def verifyPageDisplayed(): Unit =

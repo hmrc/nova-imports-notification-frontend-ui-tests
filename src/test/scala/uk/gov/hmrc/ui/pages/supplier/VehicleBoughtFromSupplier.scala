@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.supplier
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-class VehicleBoughtFromSupplier(supplierNumber: Int = 1) extends BasePage {
+class VehicleBoughtFromSupplier(supplierNumber: Int = 1) extends DraftPage {
   override val pageUrl: String = s"$baseUrl/supplier/$supplierNumber/vehicles-bought-from-supplier"
 
   def verifyPageDisplayed(): Unit =

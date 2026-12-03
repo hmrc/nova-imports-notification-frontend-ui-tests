@@ -17,9 +17,9 @@
 package uk.gov.hmrc.ui.pages.notifier
 
 import uk.gov.hmrc.ui.data.RandomValueGenerator
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object AddYourDetailsEmail extends BasePage {
+object AddYourDetailsEmail extends DraftPage {
   override val pageUrl: String = s"$baseUrl/email-address"
 
   def verifyPageDisplayed(): Unit =

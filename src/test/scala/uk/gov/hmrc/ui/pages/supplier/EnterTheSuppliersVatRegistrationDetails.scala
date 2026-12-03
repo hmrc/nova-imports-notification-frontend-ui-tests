@@ -19,9 +19,9 @@ package uk.gov.hmrc.ui.pages.supplier
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.data.RandomValueGenerator
 import uk.gov.hmrc.ui.helpers.CountryList
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-class EnterTheSuppliersVatRegistrationDetails(supplierNumber: Int = 1) extends BasePage {
+class EnterTheSuppliersVatRegistrationDetails(supplierNumber: Int = 1) extends DraftPage {
   override val pageUrl: String = s"$baseUrl/supplier/$supplierNumber/supplier-vat-registration-details"
 
   def verifyPageDisplayed(): Unit =

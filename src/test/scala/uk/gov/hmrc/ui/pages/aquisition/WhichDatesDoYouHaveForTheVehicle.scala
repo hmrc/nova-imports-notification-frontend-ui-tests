@@ -19,9 +19,9 @@ package uk.gov.hmrc.ui.pages.aquisition
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.helpers.Dates
 import uk.gov.hmrc.ui.helpers.Dates.SelectedDates
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-class WhichDatesDoYouHaveForTheVehicle(supplierNumber: Int = 1, vehicleNumber: Int = 1) extends BasePage {
+class WhichDatesDoYouHaveForTheVehicle(supplierNumber: Int = 1, vehicleNumber: Int = 1) extends DraftPage {
   override val pageUrl: String = s"$baseUrl/supplier/$supplierNumber/vehicle/$vehicleNumber/vehicle-dates"
 
   object PageLocators {

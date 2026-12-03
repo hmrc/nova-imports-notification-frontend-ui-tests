@@ -17,9 +17,9 @@
 package uk.gov.hmrc.ui.pages.spreadsheets
 
 import org.openqa.selenium.By
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object UploadVehicleSpreadsheet extends BasePage {
+object UploadVehicleSpreadsheet extends DraftPage {
   override val pageUrl: String = s"$baseUrl/upload-vehicle-spreadsheet"
 
   def verifyPageDisplayed(): Unit =

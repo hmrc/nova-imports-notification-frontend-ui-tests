@@ -17,13 +17,14 @@
 package uk.gov.hmrc.ui.pages.common
 
 import uk.gov.hmrc.ui.helpers.{AffinityGroup, CYAPage, NotificationType}
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
 class CheckYourAnswers(whichCYAPage: CYAPage, additionalUrlInfo: Option[(NotificationType, Int, Int)] = None)
-    extends BasePage {
+    extends DraftPage {
   override val pageUrl: String = additionalUrlInfo match {
     case Some((notificationType, supplierNumber, vehicleNumber)) =>
       s"$baseUrl/$notificationType/$supplierNumber/vehicle/$vehicleNumber/${whichCYAPage.getCYAPageUrl}"
+    case None if whichCYAPage == CYAPage.InitialQuestions        => s"$frontendUrl/check-answers/${whichCYAPage.getCYAPageUrl}"
     case None                                                    => s"$baseUrl/check-answers/${whichCYAPage.getCYAPageUrl}"
   }
 

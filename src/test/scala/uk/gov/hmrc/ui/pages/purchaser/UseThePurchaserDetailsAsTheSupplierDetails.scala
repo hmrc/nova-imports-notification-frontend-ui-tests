@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.purchaser
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object UseThePurchaserDetailsAsTheSupplierDetails extends BasePage {
+object UseThePurchaserDetailsAsTheSupplierDetails extends DraftPage {
   override val pageUrl: String = s"$baseUrl/use-purchaser-details-as-supplier"
 
   def verifyPageDisplayed(): Unit =

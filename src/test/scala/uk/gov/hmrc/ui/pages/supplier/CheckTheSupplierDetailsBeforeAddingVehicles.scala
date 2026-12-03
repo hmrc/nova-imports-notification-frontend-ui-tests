@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.supplier
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-class CheckTheSupplierDetailsBeforeAddingVehicles(supplierNumber: Int = 1) extends BasePage {
+class CheckTheSupplierDetailsBeforeAddingVehicles(supplierNumber: Int = 1) extends DraftPage {
   override val pageUrl: String = s"$baseUrl/supplier/$supplierNumber/confirm-supplier-details"
 
   def verifyPageDisplayed(): Unit = {
