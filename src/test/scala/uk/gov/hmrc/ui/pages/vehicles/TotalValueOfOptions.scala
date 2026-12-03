@@ -17,9 +17,9 @@
 package uk.gov.hmrc.ui.pages.vehicles
 
 import uk.gov.hmrc.ui.data.RandomValueGenerator
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-class TotalValueOfOptions(notificationNumber: Int = 1, vehicleNumber: Int = 1) extends BasePage {
+class TotalValueOfOptions(notificationNumber: Int = 1, vehicleNumber: Int = 1) extends DraftPage {
   override val pageUrl: String = s"$baseUrl/supplier/$notificationNumber/vehicle/$vehicleNumber/total-value-of-options"
 
   def verifyPageDisplayed(): Unit = {

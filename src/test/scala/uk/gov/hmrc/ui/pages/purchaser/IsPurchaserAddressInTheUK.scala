@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.purchaser
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object IsPurchaserAddressInTheUK extends BasePage {
+object IsPurchaserAddressInTheUK extends DraftPage {
   override val pageUrl: String = s"$baseUrl/is-the-purchaser-address-in-uk"
 
   def verifyPageDisplayed(): Unit =

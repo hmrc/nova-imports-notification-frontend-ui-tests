@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.notifier
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object IsYourAddressInTheUK extends BasePage {
+object IsYourAddressInTheUK extends DraftPage {
   override val pageUrl: String = s"$baseUrl/is-your-address-in-uk"
 
   def verifyPageDisplayed(): Unit =

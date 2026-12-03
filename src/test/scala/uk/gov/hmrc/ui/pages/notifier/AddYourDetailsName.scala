@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.notifier
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object AddYourDetailsName extends BasePage {
+object AddYourDetailsName extends DraftPage {
   override val pageUrl: String = s"$baseUrl/name"
 
   def verifyPageDisplayed(): Unit =

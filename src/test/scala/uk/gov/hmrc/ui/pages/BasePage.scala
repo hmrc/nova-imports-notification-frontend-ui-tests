@@ -31,7 +31,8 @@ import java.time.format.DateTimeFormatter
 
 trait BasePage extends PageObject with Matchers with BrowserDriver {
   val pageUrl: String
-  val baseUrl: String              = TestEnvironment.url("nova-imports-notification-frontend")
+  val frontendUrl: String          = TestEnvironment.url("nova-imports-notification-frontend")
+  val baseUrl: String              = frontendUrl
   val addressLookupBaseUrl: String = TestEnvironment.url("address-lookup-frontend")
   protected val logger: Logger     = LoggerFactory.getLogger(getClass)
 
@@ -233,12 +234,18 @@ trait BasePage extends PageObject with Matchers with BrowserDriver {
   }
 }
 
-abstract class DraftPage(draftPagePath: String) extends BasePage {
+/** A page inside a notification. Its URL is `/notification/<draftId>/...`, and the draftId is only known at runtime, so
+  * `baseUrl` carries a `{draftId}` placeholder and the URL check accepts any numeric draftId in its place.
+  */
+trait DraftPage extends BasePage {
 
-  override val pageUrl: String = s"$baseUrl/notification/{draftId}$draftPagePath"
+  override val baseUrl: String = s"$frontendUrl/notification/{draftId}"
 
   private def pageUrlPattern: String =
-    s"^${java.util.regex.Pattern.quote(baseUrl)}/notification/[0-9]+${java.util.regex.Pattern.quote(draftPagePath)}(\\?.*)?$$"
+    pageUrl
+      .split(java.util.regex.Pattern.quote("{draftId}"), -1)
+      .map(java.util.regex.Pattern.quote)
+      .mkString("^", "[0-9]+", "(\\?.*)?$")
 
   override def verifyPageUrl(): Unit = {
     fluentWait.until(ExpectedConditions.urlMatches(pageUrlPattern))

@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.supplier
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-class IfYouDoNotHaveAnyOfTheseDatesForTheVehicle(supplierNumber: Int = 1, vehicleNumber: Int = 1) extends BasePage {
+class IfYouDoNotHaveAnyOfTheseDatesForTheVehicle(supplierNumber: Int = 1, vehicleNumber: Int = 1) extends DraftPage {
   override val pageUrl: String = s"$baseUrl/supplier/$supplierNumber/vehicle/$vehicleNumber/no-vehicle-dates"
 
   def verifyPageDisplayed(): Unit = {
