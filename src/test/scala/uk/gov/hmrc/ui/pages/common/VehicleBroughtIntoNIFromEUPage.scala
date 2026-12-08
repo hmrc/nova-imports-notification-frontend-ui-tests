@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.common
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-class VehicleBroughtIntoNIFromEUPage(isVatUser: Boolean) extends BasePage {
+class VehicleBroughtIntoNIFromEUPage(isVatUser: Boolean) extends DraftPage {
   override val pageUrl: String = s"$baseUrl/vehicle-from-eu-to-northern-ireland"
   val heading: String          =
     if (isVatUser) "Is this notification for a vehicle brought into Northern Ireland from an EU country?"
