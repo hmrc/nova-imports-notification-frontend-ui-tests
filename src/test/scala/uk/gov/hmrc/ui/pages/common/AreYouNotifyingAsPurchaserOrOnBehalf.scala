@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.common
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object AreYouNotifyingAsPurchaserOrOnBehalf extends BasePage {
+object AreYouNotifyingAsPurchaserOrOnBehalf extends DraftPage {
   override val pageUrl: String = s"$baseUrl/purchaser-or-on-behalf"
 
   def verifyPageDisplayed(): Unit = {

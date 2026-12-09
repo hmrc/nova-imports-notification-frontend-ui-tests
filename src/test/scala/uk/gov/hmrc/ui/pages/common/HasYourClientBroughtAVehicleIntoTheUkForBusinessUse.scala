@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.common
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object HasYourClientBroughtAVehicleIntoTheUkForBusinessUse extends BasePage {
+object HasYourClientBroughtAVehicleIntoTheUkForBusinessUse extends DraftPage {
   override val pageUrl: String = s"$baseUrl/client-vehicle-business-use"
 
   def verifyPageDisplayed(): Unit = {

@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.ui.pages.common
 
-import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.DraftPage
 
-object VehicleBroughtIntoNIFromOutsideEUPage extends BasePage {
+object VehicleBroughtIntoNIFromOutsideEUPage extends DraftPage {
 
   override val pageUrl: String = s"$baseUrl/vehicle-outside-eu-to-northern-ireland"
 
